@@ -63,52 +63,53 @@ export function SeoContent() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="mt-20 border-t border-[#E2E6EC] bg-white">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-[#E2E6EC]">
+    <div className="mt-24 sm:mt-32 border-t border-[#E5E7EB] bg-white">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-[#E5E7EB]">
         {/* Section 1: What is llms.txt */}
-        <section id="what-is-it" className="py-16 scroll-mt-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <section id="what-is-it" className="py-24 sm:py-28 scroll-mt-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-7">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight text-balance">
+              <p className="text-xs font-medium text-[#1D4ED8] tracking-wide mb-3">Overview</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B0F19] tracking-[-0.025em] leading-[1.12] text-balance">
                 What is llms.txt?
               </h2>
-              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-[#475569] max-w-[68ch]">
+              <div className="mt-6 space-y-5 text-[15.5px] leading-[1.78] text-[#475569] max-w-[64ch]">
                 <p>
-                  <strong className="font-semibold text-[#0F172A]">llms.txt</strong> is a proposed
+                  <strong className="font-semibold text-[#0B0F19]">llms.txt</strong> is a proposed
                   open standard that places a concise, curated Markdown file at the root of your
-                  website (<span className="font-mono text-[13px] text-[#0F172A]">/llms.txt</span>).
+                  website (<span className="font-mono text-[13.5px] text-[#0B0F19]">/llms.txt</span>).
                   Instead of forcing AI assistants to scrape navigation bars, cookie banners, and
                   thousands of pages, it gives them a direct map of who you are and which URLs
                   matter most.
                 </p>
                 <p>
                   Modern assistants such as ChatGPT, Claude, and Gemini operate within finite
-                  context windows. A well-structured file created with a reliable llms txt
-                  generator surfaces your pricing, documentation, services, and key facts in a
-                  format language models read effortlessly.
+                  context windows. A clean file built with this free llms txt generator surfaces
+                  your pricing, documentation, services, and key facts in a format language models
+                  read effortlessly.
                 </p>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="bg-[#F8F9FB] border border-[#E2E6EC] rounded-xl p-5">
-                <h3 className="text-sm font-semibold text-[#0F172A] mb-3.5">
+            <div className="lg:col-span-5 lg:pt-8">
+              <div className="bg-[#FAFAFB] border border-[#E5E7EB] rounded-2xl p-6 sm:p-7">
+                <h3 className="text-sm font-semibold text-[#0B0F19] mb-4">
                   Anatomy of a valid llms.txt file
                 </h3>
-                <dl className="space-y-3 text-sm divide-y divide-[#E2E6EC]">
-                  <div className="flex items-baseline gap-3">
+                <dl className="space-y-3.5 text-sm divide-y divide-[#E5E7EB]">
+                  <div className="flex items-baseline gap-4">
                     <dt className="font-mono text-xs text-[#1D4ED8] w-24 shrink-0"># Name</dt>
                     <dd className="text-[#475569]">Required H1 brand or project heading</dd>
                   </div>
-                  <div className="pt-3 flex items-baseline gap-3">
+                  <div className="pt-3.5 flex items-baseline gap-4">
                     <dt className="font-mono text-xs text-[#1D4ED8] w-24 shrink-0">&gt; Summary</dt>
                     <dd className="text-[#475569]">One-line blockquote explaining your site</dd>
                   </div>
-                  <div className="pt-3 flex items-baseline gap-3">
+                  <div className="pt-3.5 flex items-baseline gap-4">
                     <dt className="font-mono text-xs text-[#1D4ED8] w-24 shrink-0">## Pages</dt>
                     <dd className="text-[#475569]">Curated list of core HTTPS Markdown links</dd>
                   </div>
-                  <div className="pt-3 flex items-baseline gap-3">
+                  <div className="pt-3.5 flex items-baseline gap-4">
                     <dt className="font-mono text-xs text-[#1D4ED8] w-24 shrink-0">## Optional</dt>
                     <dd className="text-[#475569]">Secondary context AI can skip if space is tight</dd>
                   </div>
@@ -119,73 +120,75 @@ export function SeoContent() {
         </section>
 
         {/* Section 2: 3 steps to use it */}
-        <section id="how-to-use" className="py-16 scroll-mt-20">
+        <section id="how-to-use" className="py-24 sm:py-28 scroll-mt-20">
           <div className="max-w-2xl">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight text-balance">
+            <p className="text-xs font-medium text-[#1D4ED8] tracking-wide mb-3">Workflow</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B0F19] tracking-[-0.025em] leading-[1.12] text-balance">
               How to use llms.txt in 3 steps
             </h2>
-            <p className="mt-3 text-[15px] text-[#475569] leading-relaxed">
+            <p className="mt-4 text-[15.5px] text-[#475569] leading-relaxed">
               Publish a clean AI-ready site guide in under five minutes — no plugins, build steps,
               or server configuration required.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
             {STEPS.map((step) => (
-              <div key={step.num} className="pt-5 border-t border-[#CBD5E1]">
+              <div key={step.num} className="pt-6 border-t border-[#CBD5E1]">
                 <span className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums">
                   {step.num}
                 </span>
-                <h3 className="mt-2 font-display text-lg font-semibold text-[#0F172A] tracking-tight">
+                <h3 className="mt-3 font-display text-xl font-semibold text-[#0B0F19] tracking-tight">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{step.body}</p>
+                <p className="mt-2.5 text-sm leading-[1.7] text-[#475569]">{step.body}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Section 3: llms.txt vs robots.txt */}
-        <section id="vs-robots" className="py-16 scroll-mt-20">
+        <section id="vs-robots" className="py-24 sm:py-28 scroll-mt-20">
           <div className="max-w-2xl">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight text-balance">
+            <p className="text-xs font-medium text-[#1D4ED8] tracking-wide mb-3">Comparison</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B0F19] tracking-[-0.025em] leading-[1.12] text-balance">
               llms.txt vs robots.txt vs sitemap.xml
             </h2>
-            <p className="mt-3 text-[15px] text-[#475569] leading-relaxed">
+            <p className="mt-4 text-[15.5px] text-[#475569] leading-relaxed">
               These three files live side by side at the root of your domain and solve different
               parts of how bots and AI assistants read your website.
             </p>
           </div>
 
-          <div className="mt-8 overflow-x-auto border border-[#E2E6EC] rounded-xl">
+          <div className="mt-12 overflow-x-auto border border-[#E5E7EB] rounded-2xl">
             <table className="w-full min-w-[640px] text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#F8F9FB] border-b border-[#E2E6EC]">
-                  <th className="py-3.5 px-4 font-medium text-[#64748B] w-[22%]">Attribute</th>
-                  <th className="py-3.5 px-4 font-mono text-xs font-semibold text-[#1D4ED8] w-[28%]">
+                <tr className="bg-[#FAFAFB] border-b border-[#E5E7EB]">
+                  <th className="py-4 px-5 font-medium text-[#64748B] w-[22%]">Attribute</th>
+                  <th className="py-4 px-5 font-mono text-xs font-semibold text-[#1D4ED8] w-[28%]">
                     llms.txt
                   </th>
-                  <th className="py-3.5 px-4 font-mono text-xs font-semibold text-[#0F172A] w-[25%]">
+                  <th className="py-4 px-5 font-mono text-xs font-semibold text-[#0B0F19] w-[25%]">
                     robots.txt
                   </th>
-                  <th className="py-3.5 px-4 font-mono text-xs font-semibold text-[#0F172A] w-[25%]">
+                  <th className="py-4 px-5 font-mono text-xs font-semibold text-[#0B0F19] w-[25%]">
                     sitemap.xml
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E6EC]">
+              <tbody className="divide-y divide-[#E5E7EB]">
                 {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature} className="hover:bg-[#F8F9FB]/70 transition-colors">
-                    <td className="py-3.5 px-4 font-medium text-[#0F172A] align-top">
+                  <tr key={row.feature} className="hover:bg-[#FAFAFB]/80 transition-colors">
+                    <td className="py-4 px-5 font-medium text-[#0B0F19] align-top">
                       {row.feature}
                     </td>
-                    <td className="py-3.5 px-4 text-[#0F172A] align-top leading-relaxed">
+                    <td className="py-4 px-5 text-[#0B0F19] align-top leading-relaxed">
                       {row.llms}
                     </td>
-                    <td className="py-3.5 px-4 text-[#475569] align-top leading-relaxed">
+                    <td className="py-4 px-5 text-[#475569] align-top leading-relaxed">
                       {row.robots}
                     </td>
-                    <td className="py-3.5 px-4 text-[#475569] align-top leading-relaxed">
+                    <td className="py-4 px-5 text-[#475569] align-top leading-relaxed">
                       {row.sitemap}
                     </td>
                   </tr>
@@ -196,19 +199,20 @@ export function SeoContent() {
         </section>
 
         {/* Section 4: FAQ */}
-        <section id="faq" className="py-16 scroll-mt-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <section id="faq" className="py-24 sm:py-28 scroll-mt-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-4">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight text-balance">
+              <p className="text-xs font-medium text-[#1D4ED8] tracking-wide mb-3">FAQ</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B0F19] tracking-[-0.025em] leading-[1.12] text-balance">
                 Frequently asked questions
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
+              <p className="mt-4 text-sm leading-relaxed text-[#64748B]">
                 Quick answers about deploying, validating, and maintaining an llms.txt file on your
                 website.
               </p>
             </div>
 
-            <div className="lg:col-span-8 divide-y divide-[#E2E6EC] border-t border-b border-[#E2E6EC]">
+            <div className="lg:col-span-8 divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -218,9 +222,9 @@ export function SeoContent() {
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
                       aria-controls={`faq-panel-${idx}`}
-                      className="w-full flex items-center justify-between gap-4 py-4.5 text-left cursor-pointer group"
+                      className="w-full flex items-center justify-between gap-6 py-5 text-left cursor-pointer group"
                     >
-                      <span className="text-[15px] font-medium text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
+                      <span className="text-[15.5px] font-medium text-[#0B0F19] group-hover:text-[#1D4ED8] transition-colors">
                         {item.question}
                       </span>
                       <ChevronDown
@@ -233,7 +237,7 @@ export function SeoContent() {
                     {isOpen && (
                       <div
                         id={`faq-panel-${idx}`}
-                        className="pb-5 pr-8 text-sm leading-relaxed text-[#475569]"
+                        className="pb-6 pr-8 text-sm leading-[1.75] text-[#475569]"
                       >
                         {item.answer}
                       </div>
