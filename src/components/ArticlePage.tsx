@@ -6,7 +6,7 @@ import { BlogCoverImage } from './BlogPage';
 
 interface ArticlePageProps {
   post: BlogPost;
-  onNavigate: (route: RouteView) => void;
+  onNavigate: (route: RouteView, options?: { scrollToId?: string }) => void;
 }
 
 export function ArticlePage({ post, onNavigate }: ArticlePageProps) {
@@ -15,6 +15,9 @@ export function ArticlePage({ post, onNavigate }: ArticlePageProps) {
   const index = BLOG_POSTS.findIndex((p) => p.slug === post.slug);
   const prevPost = index > 0 ? BLOG_POSTS[index - 1] : null;
   const nextPost = index >= 0 && index < BLOG_POSTS.length - 1 ? BLOG_POSTS[index + 1] : null;
+  const relatedPosts = (post.relatedSlugs ?? [])
+    .map((slug) => BLOG_POSTS.find((p) => p.slug === slug))
+    .filter((p): p is BlogPost => Boolean(p));
 
   const handleCopyUrl = async () => {
     try {
@@ -96,6 +99,41 @@ export function ArticlePage({ post, onNavigate }: ArticlePageProps) {
             switch (block.type) {
               case 'paragraph':
                 return <p key={i}>{block.text}</p>;
+              case 'rich_paragraph':
+                return (
+                  <p key={i}>
+                    {block.parts.map((part, pIdx) => {
+                      if (typeof part === 'string') {
+                        return <span key={pIdx}>{part}</span>;
+                      }
+                      if (part.to === 'tool') {
+                        return (
+                          <button
+                            key={pIdx}
+                            type="button"
+                            onClick={() =>
+                              onNavigate({ page: 'home' }, { scrollToId: 'generator-workspace' })
+                            }
+                            className="text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#93C5FD] hover:decoration-[#1D4ED8] font-medium transition-colors cursor-pointer"
+                          >
+                            {part.label}
+                          </button>
+                        );
+                      }
+                      const slug = part.to.slug;
+                      return (
+                        <button
+                          key={pIdx}
+                          type="button"
+                          onClick={() => onNavigate({ page: 'article', slug })}
+                          className="text-[#1D4ED8] hover:text-[#1E40AF] underline underline-offset-4 decoration-[#93C5FD] hover:decoration-[#1D4ED8] font-medium transition-colors cursor-pointer"
+                        >
+                          {part.label}
+                        </button>
+                      );
+                    })}
+                  </p>
+                );
               case 'heading':
                 return (
                   <h2
@@ -162,13 +200,44 @@ export function ArticlePage({ post, onNavigate }: ArticlePageProps) {
           </div>
           <button
             type="button"
-            onClick={() => onNavigate({ page: 'home' })}
+            onClick={() => onNavigate({ page: 'home' }, { scrollToId: 'generator-workspace' })}
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Open generator</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
+
+        {/* Related Articles */}
+        {relatedPosts.length > 0 && (
+          <section
+            aria-labelledby="related-reading-heading"
+            className="max-w-[740px] mx-auto mt-16 pt-10 border-t border-[#E5E7EB]"
+          >
+            <h2
+              id="related-reading-heading"
+              className="font-display text-lg font-semibold text-[#0B0F19] mb-5"
+            >
+              Related reading
+            </h2>
+            <ul className="divide-y divide-[#E5E7EB]">
+              {relatedPosts.map((related) => (
+                <li key={related.slug} className="py-3.5 flex items-baseline justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate({ page: 'article', slug: related.slug })}
+                    className="text-left text-sm font-medium text-[#0B0F19] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                  >
+                    {related.title}
+                  </button>
+                  <span className="text-xs text-[#64748B] whitespace-nowrap shrink-0">
+                    {related.readTime}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Previous / Next Navigation */}
         {(prevPost || nextPost) && (

@@ -1,5 +1,8 @@
+export type RichPart = string | { label: string; to: 'tool' | { slug: string } };
+
 export type ArticleBlock =
   | { type: 'paragraph'; text: string }
+  | { type: 'rich_paragraph'; parts: RichPart[] }
   | { type: 'heading'; text: string }
   | { type: 'subheading'; text: string }
   | { type: 'list'; items: string[] }
@@ -18,6 +21,7 @@ export interface BlogPost {
   author: string;
   coverImage: string;
   coverAlt: string;
+  relatedSlugs?: string[];
   blocks: ArticleBlock[];
 }
 
@@ -300,6 +304,492 @@ Northlight partners with SaaS teams from seed through Series C on design systems
       {
         type: 'paragraph',
         text: 'You do not need daily tinkering. Once per quarter, check that every link in your llms.txt still resolves with HTTPS, update any changed pricing or product names, and add newly published flagship guides. Consistent accuracy beats chasing short-lived algorithm tricks every time.',
+      },
+    ],
+  },
+  {
+    slug: 'geo-vs-aeo-vs-seo-explained',
+    title: 'GEO vs AEO vs SEO: What Actually Changes for Website Owners',
+    seoTitle: 'GEO vs AEO vs SEO Explained — llms.txt Generator & Validator',
+    metaDescription:
+      'Cut through acronyms: learn how SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) overlap and where llms.txt helps your site.',
+    excerpt:
+      'You keep hearing three acronyms for essentially one goal: getting found with accurate information. Here is a calm, practical breakdown of how they fit together.',
+    category: 'GEO & AEO',
+    publishedDate: 'November 18, 2026',
+    readTime: '6 min read',
+    author: 'Editorial Team',
+    coverImage: '/src/assets/images/blog_geo_aeo_seo_1797886732974.jpg',
+    coverAlt: 'Three aligned frosted glass cylinders with soft cobalt edge refractions on pure white',
+    relatedSlugs: [
+      'how-to-earn-chatgpt-and-gemini-citations',
+      'structured-data-schema-for-ai-search',
+      'complete-guide-to-llms-txt',
+    ],
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Over the past two years, search marketing gained two new labels alongside classic SEO: Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO). While agencies sometimes pitch them as separate disciplines, most of their foundations overlap.',
+      },
+      {
+        type: 'heading',
+        text: 'A plain-English definition of all three',
+      },
+      {
+        type: 'list',
+        items: [
+          'SEO (Search Engine Optimization) focuses on helping pages rank in traditional search engine result lists through crawlability, relevant content, internal links, and earned authority.',
+          'AEO (Answer Engine Optimization) emphasizes direct, concise answers — FAQs, clear definitions, and structured summaries — suited for featured snippets, voice queries, and instant answer panels.',
+          'GEO (Generative Engine Optimization) focuses on making your brand, product facts, and source material easy for generative AI tools such as ChatGPT, Claude, and Gemini to retrieve, verify, and cite accurately.',
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Where the three practices genuinely differ',
+      },
+      {
+        type: 'paragraph',
+        text: 'Traditional SEO rewards winning the click on a link list. AEO and GEO often operate inside a synthesized paragraph where the reader may never visit ten competing tabs. In that setting, vague marketing copy is a liability: if your page never states clearly what your product costs, who it serves, or where your clinic operates, a generative system simply skips you or pulls an outdated description from a third-party directory.',
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'This is also where technical curation pays off. Pairing classic XML sitemaps with a concise, validated Markdown directory — created in minutes using our free ',
+          { label: 'llms.txt Generator & Validator', to: 'tool' },
+          ' — gives language models a direct shortlist of the exact pages you treat as canonical.',
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'How to prioritize without chasing buzzwords',
+      },
+      {
+        type: 'list',
+        items: [
+          'Start with SEO fundamentals: fast HTTPS pages, clean URL slugs, semantic headings, and original copy worth citing.',
+          'Layer in AEO clarity: answer core buyer and support questions in short, direct paragraphs directly under question-style H2 headings.',
+          'Strengthen GEO verifiability: keep brand facts consistent across your homepage, About page, schema markup, and llms.txt summary.',
+        ],
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'Next, see what actually drives references inside AI answers in ',
+          {
+            label: 'How Websites Earn Citations in ChatGPT and Gemini Answers',
+            to: { slug: 'how-to-earn-chatgpt-and-gemini-citations' },
+          },
+          ', or review our practical ',
+          {
+            label: 'AI search visibility checklist for small teams',
+            to: { slug: 'ai-search-visibility-checklist-for-small-teams' },
+          },
+          '.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'how-to-earn-chatgpt-and-gemini-citations',
+    title: 'How Websites Earn Citations in ChatGPT and Gemini Answers',
+    seoTitle: 'How Websites Earn ChatGPT & Gemini Citations — llms.txt',
+    metaDescription:
+      'Learn the real factors that make ChatGPT, Gemini, and other AI assistants link to your pages as primary sources — without hype or brittle hacks.',
+    excerpt:
+      'AI assistants do not pick citations at random. They favor verifiable, original, easy-to-extract pages that answer the question directly.',
+    category: 'Citations',
+    publishedDate: 'November 12, 2026',
+    readTime: '6 min read',
+    author: 'Editorial Team',
+    coverImage: '/src/assets/images/blog_ai_citations_1797886733254.jpg',
+    coverAlt: 'Open white archival book with a slender cobalt blue silk ribbon bookmark on clean cotton pages',
+    relatedSlugs: [
+      'geo-vs-aeo-vs-seo-explained',
+      'writing-content-for-ai-crawlers',
+      'structured-data-schema-for-ai-search',
+    ],
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'When ChatGPT, Gemini, or similar assistants answer a question using live web search, they inspect a small batch of retrieved pages and attach citations to the specific passages that back up each claim. Earning those links consistently comes down to being the clearest, most trustworthy primary source for a concrete fact or explanation.',
+      },
+      {
+        type: 'heading',
+        text: 'What citation-worthy pages have in common',
+      },
+      {
+        type: 'list',
+        items: [
+          'Original primary details: first-hand documentation, transparent pricing tables, policies, specifications, methodology notes, or clearly documented case studies.',
+          'Extractable phrasing: concise definitions, short bullet summaries, and comparison tables that preserve meaning even when quoted out of context.',
+          'Clear attribution and freshness: visible publication or last-updated dates, an identifiable author or organization, and working contact information.',
+          'Consistent entity identity: the same brand name, domain, and one-line description across your homepage, structured data, and external profiles.',
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Why thin rewritten content rarely gets cited',
+      },
+      {
+        type: 'paragraph',
+        text: 'Generic articles that restate the same five obvious tips found on fifty other websites offer zero reason for a retrieval system to single out your URL. Assistants gravitate toward the page where a claim originates — such as the official API rate-limit table, a clinic’s actual insurance page, or an original benchmark with stated assumptions.',
+      },
+      {
+        type: 'note',
+        title: 'Write stand-alone answer sentences',
+        text: 'When explaining a key concept or policy, write one complete sentence that names the subject explicitly. Avoid pronouns like "it" or "this" at the start of critical facts so quoted snippets remain unambiguous.',
+      },
+      {
+        type: 'heading',
+        text: 'Make your highest-value URLs effortless to locate',
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'Audit your site for the five to fifteen pages you would most want an assistant to reference — typically docs, pricing, services, research notes, and FAQs. List them with clear titles and full HTTPS URLs in our ',
+          { label: 'free llms.txt generator', to: 'tool' },
+          ' so automated readers can go straight to your primary sources.',
+        ],
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'To strengthen the machine-readable proof behind your pages, pair your Markdown index with ',
+          {
+            label: 'Structured Data and JSON-LD for AI Search',
+            to: { slug: 'structured-data-schema-for-ai-search' },
+          },
+          ' and ensure crawlers are not blocked accidentally using our ',
+          {
+            label: 'robots.txt hygiene guide for AI crawlers',
+            to: { slug: 'technical-checklist-for-ai-crawler-access' },
+          },
+          '.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'structured-data-schema-for-ai-search',
+    title: 'Structured Data and JSON-LD That Help AI Assistants Verify Your Site',
+    seoTitle: 'Structured Data & JSON-LD for AI Search — llms.txt',
+    metaDescription:
+      'A practical guide to adding Organization, WebApplication, Article, and FAQPage JSON-LD schema that aligns cleanly with your visible content and llms.txt file.',
+    excerpt:
+      'Schema markup removes ambiguity about who publishes your site, what you offer, and how your pages relate — as long as it matches visible text.',
+    category: 'Structured Data',
+    publishedDate: 'November 5, 2026',
+    readTime: '7 min read',
+    author: 'Editorial Team',
+    coverImage: '/src/assets/images/blog_structured_data_1797886733560.jpg',
+    coverAlt: 'Matte white modular ceramic grid blocks on cool gray concrete with a single cobalt blue cube anchor',
+    relatedSlugs: [
+      'complete-guide-to-llms-txt',
+      'how-to-earn-chatgpt-and-gemini-citations',
+      'structuring-docs-and-service-pages-for-llms',
+    ],
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Visible prose tells humans what a page says. Structured data — usually embedded as a small JSON-LD script in the HTML head — expresses those same key facts in an explicit, machine-readable dictionary defined by Schema.org. Together with clean headings and an llms.txt directory, JSON-LD reduces the guesswork for search engines and AI systems verifying your identity.',
+      },
+      {
+        type: 'heading',
+        text: 'The four schema types worth prioritizing first',
+      },
+      {
+        type: 'list',
+        items: [
+          'Organization or LocalBusiness: states your official name, logo, URL, contact point, and physical address or hours when relevant.',
+          'WebApplication or SoftwareApplication: clearly describes online tools, SaaS products, operating system compatibility, and pricing (including free $0 offers).',
+          'Article or TechArticle: documents headline, author, datePublished, dateModified, and concise summary for guides and technical documentation.',
+          'FAQPage: mirrors real, visible question-and-answer pairs on the page — never hidden text written solely for bots.',
+        ],
+      },
+      {
+        type: 'code',
+        label: 'Clean WebApplication JSON-LD example',
+        code: `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Example Invoice Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "description": "Free browser-based calculator for freelancers and small teams.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>`,
+      },
+      {
+        type: 'heading',
+        text: 'Keep structured data truthful and synchronized',
+      },
+      {
+        type: 'paragraph',
+        text: 'The golden rule of Schema.org markup is parity: every claim in your JSON-LD must match text visitors can actually see on the rendered page. Misaligned FAQ answers, inflated review ratings, or stale prices erode trust with both search platforms and automated validators.',
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'Also keep your description aligned with the blockquote summary in your ',
+          { label: 'llms.txt file', to: 'tool' },
+          '. Consistent phrasing across metadata, JSON-LD, and Markdown reinforces the exact same understanding of your website everywhere.',
+        ],
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'Pair this guide with ',
+          {
+            label: 'The Practical Guide to Writing an Effective llms.txt File',
+            to: { slug: 'complete-guide-to-llms-txt' },
+          },
+          ' and ',
+          {
+            label: 'Structuring Docs and Service Pages for Better AI Comprehension',
+            to: { slug: 'structuring-docs-and-service-pages-for-llms' },
+          },
+          ' for a complete technical foundation.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'writing-content-for-ai-crawlers',
+    title: 'Writing Clear Content for AI Crawlers Without Sounding Robotic',
+    seoTitle: 'Writing Content for AI Crawlers Clearly — llms.txt',
+    metaDescription:
+      'Learn how to write direct, scannable, human-first articles and landing pages that both readers and AI retrieval crawlers parse accurately.',
+    excerpt:
+      'Good writing for AI systems looks remarkably like good writing for busy humans: specific nouns, short sections, honest claims, and zero filler.',
+    category: 'AI Crawlers',
+    publishedDate: 'October 28, 2026',
+    readTime: '5 min read',
+    author: 'Editorial Team',
+    coverImage: '/src/assets/images/blog_content_crawlers_1797886734695.jpg',
+    coverAlt: 'Parallel pale white vertical paper fins with subtle slate shadows and a narrow cobalt blue sky reflection',
+    relatedSlugs: [
+      'structuring-docs-and-service-pages-for-llms',
+      'technical-checklist-for-ai-crawler-access',
+      'how-to-earn-chatgpt-and-gemini-citations',
+    ],
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'When teams hear "optimize content for AI crawlers," they often imagine awkward keyword repetition or robotic templates. In reality, modern language models parse nuance very well — what trips them up is fluff, vague hype, buried facts, and tangled document structure.',
+      },
+      {
+        type: 'heading',
+        text: 'Five writing habits that serve readers and crawlers equally',
+      },
+      {
+        type: 'list',
+        items: [
+          'Answer first, elaborate second: open each H2 section with a crisp takeaway sentence before adding background context or nuance.',
+          'Name concrete entities and numbers: write "15-minute onboarding" or "HTTP 200 plain text" instead of "fast" or "seamless."',
+          'Use tables for side-by-side comparisons: pricing tiers, file formats, and plan limits are far easier to extract accurately from HTML tables than dense prose.',
+          'Break up walls of text: stick to focused paragraphs of two to four sentences so passage-level retrieval captures clean, self-contained ideas.',
+          'Keep critical details out of images: always reproduce pricing, contact info, workflows, and instructions as selectable text.',
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Avoid common over-optimization traps',
+      },
+      {
+        type: 'paragraph',
+        text: 'Do not stuff repetitive question variations at the bottom of pages, publish unedited boilerplate summaries, or hide invisible text meant only for bots. Clear, well-organized articles written by someone who genuinely knows the subject consistently outperform padded SEO filler.',
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'Once your core pages are clear and scannable, connect them in one concise Markdown directory using our ',
+          { label: 'llms.txt Generator & Validator', to: 'tool' },
+          ' — including brief phrase descriptions after each link so crawlers know which page answers which question.',
+        ],
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'Want to go deeper on page architecture and crawler rules? Read ',
+          {
+            label: 'Structuring Docs and Service Pages for Better AI Comprehension',
+            to: { slug: 'structuring-docs-and-service-pages-for-llms' },
+          },
+          ' and ',
+          {
+            label: 'Robots.txt and Technical Hygiene for AI Crawlers',
+            to: { slug: 'technical-checklist-for-ai-crawler-access' },
+          },
+          '.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'llms-txt-vs-llms-full-txt',
+    title: 'llms.txt vs llms-full.txt: Which One Does Your Website Need?',
+    seoTitle: 'llms.txt vs llms-full.txt — Which Should You Publish?',
+    metaDescription:
+      'Compare lightweight llms.txt index files with comprehensive llms-full.txt bundles, file-size trade-offs, and practical recommendations by site type.',
+    excerpt:
+      'One is a crisp map of links; the other packs your entire documentation into one Markdown file. Here is when each approach actually makes sense.',
+    category: 'Specification',
+    publishedDate: 'October 20, 2026',
+    readTime: '5 min read',
+    author: 'Editorial Team',
+    coverImage: '/src/assets/images/blog_llms_full_txt_1797886734366.jpg',
+    coverAlt: 'Single slim white index card beside a thick cobalt-thread-bound archival white folio on limestone',
+    relatedSlugs: [
+      'complete-guide-to-llms-txt',
+      'how-ai-assistants-discover-websites',
+      'technical-checklist-for-ai-crawler-access',
+    ],
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'As adoption of llms.txt grows, you may occasionally spot a second file sitting next to it on developer portals: /llms-full.txt. Both use plain Markdown, yet they solve slightly different reading workflows — and most websites only need one of them.',
+      },
+      {
+        type: 'heading',
+        text: 'How the two files differ',
+      },
+      {
+        type: 'list',
+        items: [
+          'llms.txt is a curated index: typically 1 to 10 KB containing your site title, a one-line blockquote summary, optional brief context, and links to your key pages.',
+          'llms-full.txt is a concatenated archive: it combines the full text of all your docs or guides into a single large Markdown file so a user or coding tool can paste everything into one context window at once.',
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Which file fits your website?',
+      },
+      {
+        type: 'paragraph',
+        text: 'For agencies, clinics, SaaS marketing sites, small blogs, and ecommerce stores, a clean llms.txt is almost always the right choice. It stays lightweight, never bloats a prompt window, and points assistants straight to live canonical pages where pricing and availability remain up to date.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Publishing an llms-full.txt makes sense primarily for technical documentation sites, open-source libraries, and APIs where developers explicitly want to feed the entire reference manual into an AI coding assistant in one step. Even then, keep it synchronized with an automated build script so it never goes stale — and still publish a short /llms.txt as the primary entry point.',
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'Start with the lightweight index first. You can generate, validate, and download a spec-compliant file in under two minutes with our ',
+          { label: 'llms.txt Generator & Validator', to: 'tool' },
+          ' — including ready presets for an agency, docs site, and clinic.',
+        ],
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'For step-by-step formatting details, check ',
+          {
+            label: 'The Practical Guide to Writing an Effective llms.txt File',
+            to: { slug: 'complete-guide-to-llms-txt' },
+          },
+          ' and ',
+          {
+            label: 'How AI Assistants Read Websites — and Where llms.txt Fits In',
+            to: { slug: 'how-ai-assistants-discover-websites' },
+          },
+          '.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'technical-checklist-for-ai-crawler-access',
+    title: 'Robots.txt and Technical Hygiene for AI Crawlers (GPTBot, ClaudeBot, Google-Extended)',
+    seoTitle: 'AI Crawler Robots.txt & Technical Hygiene Checklist — llms.txt',
+    metaDescription:
+      'A practical guide to managing GPTBot, ClaudeBot, and Google-Extended in robots.txt, avoiding accidental blocks, and serving clean HTML plus llms.txt.',
+    excerpt:
+      'Before publishing an llms.txt file, make sure your server, firewall, and robots.txt rules actually allow the assistants you want reading your site.',
+    category: 'AI Crawlers',
+    publishedDate: 'October 11, 2026',
+    readTime: '6 min read',
+    author: 'Editorial Team',
+    coverImage: '/src/assets/images/blog_robots_hygiene_1797886734367.jpg',
+    coverAlt: 'Minimal concrete gateway arch framing white horizontal louvers against clear cobalt blue sky',
+    relatedSlugs: [
+      'how-ai-assistants-discover-websites',
+      'llms-txt-vs-llms-full-txt',
+      'writing-content-for-ai-crawlers',
+    ],
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Many website owners spend hours crafting helpful content and a spotless llms.txt file, only to leave a default CDN toggle or broad robots.txt rule blocking the very assistants they hoped would discover their pages. A five-minute technical check prevents silent invisibility.',
+      },
+      {
+        type: 'heading',
+        text: 'Decide intentionally about common AI user agents',
+      },
+      {
+        type: 'paragraph',
+        text: 'Different platforms identify themselves with distinct user-agent tokens so you can set granular policies — for instance, keeping private dashboards blocked while leaving public documentation, pricing, and articles open:',
+      },
+      {
+        type: 'list',
+        items: [
+          'GPTBot and OAI-SearchBot: used by OpenAI for model crawling and ChatGPT search discovery respectively.',
+          'ClaudeBot: used by Anthropic for public web crawling.',
+          'Google-Extended: lets publishers manage whether Google uses site content for certain Gemini training and grounding features without removing pages from standard Google Search.',
+        ],
+      },
+      {
+        type: 'code',
+        label: 'Example robots.txt allowing public pages and referencing sitemap',
+        code: `User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/private/
+
+Sitemap: https://yourdomain.com/sitemap.xml`,
+      },
+      {
+        type: 'heading',
+        text: 'Four quick server checks worth running today',
+      },
+      {
+        type: 'list',
+        items: [
+          'Confirm HTTP 200 status codes: verify /robots.txt, /sitemap.xml, and /llms.txt all resolve directly over HTTPS without redirect loops.',
+          'Serve plain UTF-8 text: ensure /llms.txt returns text/plain or text/markdown rather than a wrapped HTML error page.',
+          'Check bot protection settings: aggressive firewall challenges can silently reject automated readers that do not execute full browser scripts.',
+          'Keep critical content server-rendered or statically built: lightweight HTML pages are vastly more reliable to fetch than heavy client-only loading spinners.',
+        ],
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'Once your crawl hygiene is verified, publish a clean, validated Markdown directory using our ',
+          { label: 'free llms.txt Generator & Validator', to: 'tool' },
+          ' — you can even click Import existing to audit an llms.txt file you already host.',
+        ],
+      },
+      {
+        type: 'rich_paragraph',
+        parts: [
+          'Continue reading with ',
+          {
+            label: 'Writing Clear Content for AI Crawlers Without Sounding Robotic',
+            to: { slug: 'writing-content-for-ai-crawlers' },
+          },
+          ' and ',
+          {
+            label: 'llms.txt vs llms-full.txt: Which One Does Your Website Need?',
+            to: { slug: 'llms-txt-vs-llms-full-txt' },
+          },
+          '.',
+        ],
       },
     ],
   },
