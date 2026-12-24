@@ -59,16 +59,16 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
         {featured && (
           <article className="mt-16 sm:mt-20 pt-10 border-t border-[#E5E7EB] animate-fade-up-delay-1">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <button
+              <a
                 type="button"
-                onClick={() => onNavigate({ page: 'article', slug: featured.slug })}
+                href={`/blog/${featured.slug}`} onClick={(e) => { e.preventDefault(); onNavigate({ page: 'article', slug: featured.slug }); }}
                 className="lg:col-span-7 block w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F1F5F9] cursor-pointer group focus-visible:outline-2"
               >
                 <BlogCoverImage
                   post={featured}
                   className="transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                 />
-              </button>
+              </a>
 
               <div className="lg:col-span-5 space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
@@ -80,21 +80,21 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
                 </div>
 
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-[1.18] text-[#0B0F19] text-balance">
-                  <button
+                  <a
                     type="button"
-                    onClick={() => onNavigate({ page: 'article', slug: featured.slug })}
+                    href={`/blog/${featured.slug}`} onClick={(e) => { e.preventDefault(); onNavigate({ page: 'article', slug: featured.slug }); }}
                     className="text-left hover:text-[#1D4ED8] transition-colors cursor-pointer"
                   >
                     {featured.title}
-                  </button>
+                  </a>
                 </h2>
 
                 <p className="text-[15px] leading-relaxed text-[#475569]">{featured.excerpt}</p>
 
                 <div className="pt-2">
-                  <button
+                  <a
                     type="button"
-                    onClick={() => onNavigate({ page: 'article', slug: featured.slug })}
+                    href={`/blog/${featured.slug}`} onClick={(e) => { e.preventDefault(); onNavigate({ page: 'article', slug: featured.slug }); }}
                     className="inline-flex items-center gap-2 text-sm font-medium text-[#0B0F19] hover:text-[#1D4ED8] transition-colors group cursor-pointer"
                   >
                     <span>Read article</span>
@@ -102,7 +102,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
                       className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                       aria-hidden="true"
                     />
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>
@@ -118,16 +118,16 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
             {rest.map((post) => (
               <article key={post.slug} className="flex flex-col h-full group">
-                <button
+                <a
                   type="button"
-                  onClick={() => onNavigate({ page: 'article', slug: post.slug })}
+                  href={`/blog/${post.slug}`} onClick={(e) => { e.preventDefault(); onNavigate({ page: 'article', slug: post.slug }); }}
                   className="block w-full aspect-[16/9] rounded-xl overflow-hidden border border-[#E5E7EB] bg-[#F1F5F9] cursor-pointer"
                 >
                   <BlogCoverImage
                     post={post}
                     className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
-                </button>
+                </a>
 
                 <div className="mt-5 flex items-center gap-2 text-xs text-[#64748B]">
                   <span className="font-medium text-[#1D4ED8]">{post.category}</span>
@@ -136,26 +136,26 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
                 </div>
 
                 <h3 className="mt-2.5 font-display text-lg font-semibold leading-snug text-[#0B0F19] tracking-tight">
-                  <button
+                  <a
                     type="button"
-                    onClick={() => onNavigate({ page: 'article', slug: post.slug })}
+                    href={`/blog/${post.slug}`} onClick={(e) => { e.preventDefault(); onNavigate({ page: 'article', slug: post.slug }); }}
                     className="text-left group-hover:text-[#1D4ED8] transition-colors cursor-pointer"
                   >
                     {post.title}
-                  </button>
+                  </a>
                 </h3>
 
                 <p className="mt-2 text-sm leading-relaxed text-[#475569] flex-1">{post.excerpt}</p>
 
                 <div className="mt-5 pt-4 border-t border-[#E5E7EB] flex items-center justify-between text-xs text-[#64748B]">
                   <span>{post.publishedDate}</span>
-                  <button
+                  <a
                     type="button"
-                    onClick={() => onNavigate({ page: 'article', slug: post.slug })}
+                    href={`/blog/${post.slug}`} onClick={(e) => { e.preventDefault(); onNavigate({ page: 'article', slug: post.slug }); }}
                     className="font-medium text-[#0B0F19] hover:text-[#1D4ED8] transition-colors cursor-pointer"
                   >
                     Read
-                  </button>
+                  </a>
                 </div>
               </article>
             ))}
@@ -173,14 +173,14 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
               minutes — no account needed.
             </p>
           </div>
-          <button
+          <a
             type="button"
             onClick={() => onNavigate({ page: 'home' }, )}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#0B0F19] hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Open the generator</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </a>
         </section>
       </div>
     </div>
@@ -211,7 +211,7 @@ export function HomeBlogStrip({ onNavigate }: HomeBlogStripProps) {
             </h2>
           </div>
 
-          <button
+          <a
             type="button"
             onClick={() => onNavigate({ page: 'blog' })}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0B0F19] hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer group"
@@ -221,22 +221,22 @@ export function HomeBlogStrip({ onNavigate }: HomeBlogStripProps) {
               className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
               aria-hidden="true"
             />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
           {previewPosts.map((post) => (
             <article key={post.slug} className="flex flex-col h-full group">
-              <button
+              <a
                 type="button"
-                onClick={() => onNavigate({ page: 'article', slug: post.slug })}
+                href={`/blog/${post.slug}`} onClick={(e) => { e.preventDefault(); onNavigate({ page: 'article', slug: post.slug }); }}
                 className="block w-full aspect-[16/9] rounded-xl overflow-hidden border border-[#E5E7EB] bg-[#F1F5F9] cursor-pointer"
               >
                 <BlogCoverImage
                   post={post}
                   className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-              </button>
+              </a>
 
               <div className="mt-4 flex items-center gap-2 text-xs text-[#64748B]">
                 <span className="font-medium text-[#1D4ED8]">{post.category}</span>
@@ -245,13 +245,13 @@ export function HomeBlogStrip({ onNavigate }: HomeBlogStripProps) {
               </div>
 
               <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-[#0B0F19] tracking-tight">
-                <button
+                <a
                   type="button"
-                  onClick={() => onNavigate({ page: 'article', slug: post.slug })}
+                  href={`/blog/${post.slug}`} onClick={(e) => { e.preventDefault(); onNavigate({ page: 'article', slug: post.slug }); }}
                   className="text-left group-hover:text-[#1D4ED8] transition-colors cursor-pointer"
                 >
                   {post.title}
-                </button>
+                </a>
               </h3>
 
               <p className="mt-2 text-sm leading-relaxed text-[#475569]">{post.excerpt}</p>
