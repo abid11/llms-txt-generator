@@ -39,32 +39,32 @@ export function parseHashRoute(rawHash: string): RouteView {
 export function routeToHash(route: RouteView): string {
   switch (route.page) {
     case 'home':
-      return '#/';
+      return '/';
     case 'blog':
-      return '#/blog';
+      return '/blog';
     case 'article':
-      return `#/blog/${encodeURIComponent(route.slug)}`;
+      return `/blog/${encodeURIComponent(route.slug)}`;
     case 'about':
-      return '#/about';
+      return '/about';
     case 'privacy':
-      return '#/privacy';
+      return '/privacy';
     case 'contact':
-      return '#/contact';
+      return '/contact';
   }
 }
 
 export function useHashRouter() {
   const [route, setRoute] = useState<RouteView>(() =>
-    typeof window !== 'undefined' ? parseHashRoute(window.location.hash) : { page: 'home' }
+    typeof window !== 'undefined' ? parseHashRoute(window.location.pathname !== '/' ? window.location.pathname : window.location.hash) : { page: 'home' }
   );
 
   useEffect(() => {
     const handleHashChange = () => {
-      const next = parseHashRoute(window.location.hash);
+      const next = parseHashRoute(window.location.pathname !== '/' ? window.location.pathname : window.location.hash);
       setRoute(next);
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    if (/^#\/?(blog(\/.*)?|about|contact|privacy)$/.test(window.location.hash)) { window.history.replaceState(null, '', window.location.hash.replace(/^#/, '')); } window.addEventListener('popstate', handleHashChange); window.addEventListener('hashchange', handleHashChange); const handleClick = (event: MouseEvent) => { const link = (event.target as HTMLElement).closest('a'); const href = link?.getAttribute('href'); if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !href || !/^\/(blog(\/.*)?|about|contact|privacy)?$/.test(href)) return; event.preventDefault(); if (window.location.pathname !== href) window.history.pushState(null, '', href); setRoute(parseHashRoute(href)); window.scrollTo({ top: 0, behavior: 'smooth' }); }; document.addEventListener('click', handleClick);
+    return () => { window.removeEventListener('hashchange', handleHashChange); window.removeEventListener('popstate', handleHashChange); document.removeEventListener('click', handleClick); };
   }, []);
 
   const navigate = useCallback((next: RouteView, options?: { scrollToId?: string }) => {
