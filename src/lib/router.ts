@@ -70,7 +70,7 @@ export function useHashRouter() {
   const navigate = useCallback((next: RouteView, options?: { scrollToId?: string }) => {
     const targetHash = routeToHash(next);
     if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
+      window.history.pushState(null, '', targetHash); setRoute(parseHashRoute(targetHash));
     } else {
       setRoute(next);
     }
