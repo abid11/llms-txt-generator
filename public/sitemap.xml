@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://llms-txt-generator-swart.vercel.app/</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/what-is-llms-txt</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/llms-txt-vs-robots-txt-vs-sitemap</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/how-to-create-llms-txt</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/llms-full-txt-explained</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/llms-txt-for-wordpress</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/llms-txt-for-shopify</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/llms-txt-for-saas-docs</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/common-llms-txt-mistakes</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/does-llms-txt-help-seo</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/blog/llms-txt-examples</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/privacy</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/about</loc></url>
+<url><loc>https://llms-txt-generator-swart.vercel.app/contact</loc></url>
 </urlset>
